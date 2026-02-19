@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Just For You ❤️</title>
+  <style>
+    body {
+      background: #fff0f5;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      width: 340px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.15);
+      z-index: 10;
+    }
+
+    h3 {
+      min-height: 60px;
+    }
+
+    button {
+      padding: 10px 18px;
+      margin: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+    }
+
+    .yes {
+      background: blue;
+      color: white;
+    }
+
+    .no {
+      background: red;
+      color: white;
+    }
+
+    .count {
+      font-size: 13px;
+      color: gray;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box" id="qbox">
+  <h3 id="question"></h3>
+  <button class="yes" onclick="answerYes()">YES 💙</button>
+  <button class="no" onclick="answerNo()">NO ❤️</button>
+  <div class="count" id="count"></div>
+</div>
+
+<script>
+  /* YES / NO QUESTIONS */
+  var questions = [
+    "Chellam, do you think about ME sometimes? 😊",
+    "Pattu, do you like talking with ME? 💬",
+    "Buji, do you feel calm when ME is around? 🤍",
+    "Mama, can ME be your best comfort? 🫂",
+    "Darling, does ME make you smile? 😄",
+    "Chellam, will you protect ME always? 🛡️",
+    "Pattu, will you trust ME completely? 💙",
+    "Buji, will you stand with ME in hard times? 🌧️",
+    "Mama, will you laugh with ME in good times? 🌈",
+    "Darling, can ME support you forever? 💪",
+    "Chellam, do you care about ME deeply? 🥺",
+    "Pattu, will you choose ME again and again? 🔁",
+    "Buji, will you hold ME close always? 🤝",
+    "Mama, will you stay with ME forever? 💍"
+  ];
+
+  var index = 0;
+
+  function loadQuestion() {
+    document.getElementById("question").innerText = questions[index];
+    document.getElementById("count").innerText =
+      "Question " + (index + 1) + " of " + questions.length;
+  }
+
+  loadQuestion();
+
+  function answerYes() {
+    index++;
+    if (index < questions.length) {
+      loadQuestion();
+    } else {
+      showLetter();
+    }
+  }
+
+  function answerNo() {
+    alert("NO press panna koodaadhu 😜 YES mattum dhaan ❤️");
+  }
+
+  function showLetter() {
+    document.body.innerHTML = `
+      <div class="box">
+        <h2>💌 For You, My Love 💌</h2>
+        <p>
+          Chellam… ivlo questions ellathukkum  
+          YES sonnadhula irundhe  
+          en manasu romba santhosham ❤️<br><br>
+
+          Pattu, ME un life-la irukka  
+          romba lucky feel panren 😌<br><br>
+
+          Buji, nee irundha podhum…  
+          ellame correct-aa irukkum 💙<br><br>
+
+          Mama, darling…  
+          naan un kooda irukkanum  
+          indha life full-aa 💍
+        </p>
+      </div>
+    `;
+  }
+
+  /* Heart animation */
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "❤️" : "💙";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }, 400);
+</script>
+
+</body>
+</html>
